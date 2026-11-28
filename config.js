@@ -6,7 +6,10 @@ window.VIDEO_ID = "QIUUjfLWoHk";
 //    The file must be shared as: "Anyone with the link" -> Viewer
 window.DRIVE_VIDEO_ID = "1igNfySgcb5d0tV2NruhnOoz5hmcW2SoF";
 
-// 3) Team members. tone: "yellow" | "blue" | "green" | "beige"
+// 3) Prezi presentation popup (ID = the part after /view/ in the Prezi link). Leave "" to disable.
+window.PREZI_ID = "oeg4SgHa6Eobep23x8Hs";
+
+// 4) Team members. tone: "yellow" | "blue" | "green" | "beige"
 window.TEAM_MEMBERS = [
   { name: "Sahar Ehab Tawfik",          code: "344", tone: "yellow" },
   { name: "Rahma Ibrahim Kot",          code: "363", tone: "yellow" },
