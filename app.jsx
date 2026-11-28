@@ -33,6 +33,21 @@ function VideoSection() {
   );
 }
 
+function DriveVideoSection() {
+  if (!window.DRIVE_VIDEO_ID) return null;
+  return (
+    <section className="video video-drive">
+      <iframe
+        src={`https://drive.google.com/file/d/${window.DRIVE_VIDEO_ID}/preview`}
+        title="Surgery video"
+        loading="lazy"
+        allow="autoplay; fullscreen"
+        allowFullScreen
+      />
+    </section>
+  );
+}
+
 function TeamHeader() {
   return (
     <header className="head">
@@ -113,6 +128,7 @@ function App() {
     <>
       <main className="page">
         <VideoSection />
+        <DriveVideoSection />
         <TeamSection members={window.TEAM_MEMBERS} />
       </main>
       <Footer />
