@@ -2,7 +2,11 @@
 // 1) YouTube video ID (the part after v= or /live/ in the link)
 window.VIDEO_ID = "QIUUjfLWoHk";
 
-// 2) Team members. tone: "yellow" | "blue" | "green" | "beige"
+// 2) Google Drive video ID (the part between /d/ and /view in the Drive link)
+//    The file must be shared as: "Anyone with the link" -> Viewer
+window.DRIVE_VIDEO_ID = "1igNfySgcb5d0tV2NruhnOoz5hmcW2SoF";
+
+// 3) Team members. tone: "yellow" | "blue" | "green" | "beige"
 window.TEAM_MEMBERS = [
   { name: "Sahar Ehab Tawfik",          code: "344", tone: "yellow" },
   { name: "Rahma Ibrahim Kot",          code: "363", tone: "yellow" },
