@@ -147,9 +147,11 @@ function Footer() {
 }
 
 function PresentationPopup() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);   // starts collapsed; set true to open on page load
+  const [seen, setSeen] = useState(false);    // load the presentation only after the first open
 
   useEffect(() => {
+    if (open) setSeen(true);
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
@@ -175,12 +177,14 @@ function PresentationPopup() {
           </button>
         </div>
         <div className="pz-body">
-          <iframe
-            src={`${base}embed`}
-            title="Presentation"
-            allow="autoplay; fullscreen"
-            allowFullScreen
-          />
+          {seen && (
+            <iframe
+              src={`${base}embed`}
+              title="Presentation"
+              allow="autoplay; fullscreen"
+              allowFullScreen
+            />
+          )}
         </div>
       </div>
     </div>
