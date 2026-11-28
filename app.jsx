@@ -1,4 +1,4 @@
-const { useState } = React;
+const { useState, useRef } = React;
 const asset = (f) => `assets/${f}`;
 
 function Paw({ className = "", style }) {
@@ -34,17 +34,40 @@ function VideoSection() {
 }
 
 function DriveVideoSection() {
+  const box = useRef(null);
   if (!window.DRIVE_VIDEO_ID) return null;
+
+  const goFull = async () => {
+    const el = box.current;
+    try {
+      if (el.requestFullscreen) await el.requestFullscreen();
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      else throw new Error("fullscreen not supported");
+      if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
+    } catch (e) {
+      // e.g. iPhone Safari: open the video on Drive instead
+      window.open(`https://drive.google.com/file/d/${window.DRIVE_VIDEO_ID}/view`, "_blank", "noopener");
+    }
+  };
+
   return (
-    <section className="video video-drive">
-      <iframe
-        src={`https://drive.google.com/file/d/${window.DRIVE_VIDEO_ID}/preview`}
-        title="Surgery video"
-        loading="lazy"
-        allow="autoplay; fullscreen"
-        allowFullScreen
-      />
-    </section>
+    <div className="drive-wrap" style={{ margin: "28px 3.5% 0" }}>
+      <section className="video video-drive" ref={box}>
+        <iframe
+          src={`https://drive.google.com/file/d/${window.DRIVE_VIDEO_ID}/preview`}
+          title="Surgery video"
+          loading="lazy"
+          allow="autoplay; fullscreen"
+          allowFullScreen
+        />
+      </section>
+      <button className="fs-btn" onClick={goFull} aria-label="Full screen">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4" />
+        </svg>
+        Full screen
+      </button>
+    </div>
   );
 }
 
