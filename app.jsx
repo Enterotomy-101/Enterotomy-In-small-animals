@@ -1,4 +1,4 @@
-const { useState, useRef } = React;
+const { useState, useRef, useEffect } = React;
 const asset = (f) => `assets/${f}`;
 
 function Paw({ className = "", style }) {
@@ -146,6 +146,47 @@ function Footer() {
   );
 }
 
+function PresentationPopup() {
+  const [open, setOpen] = useState(true);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  if (!window.PREZI_ID) return null;
+  const base = `https://prezi.com/view/${window.PREZI_ID}/`;
+
+  return (
+    <div className={`pz ${open ? "pz-open" : "pz-closed"}`}>
+      <div className="pz-backdrop" onClick={() => setOpen(false)} />
+      <div className="pz-panel" role="dialog" aria-label="Presentation">
+        <div className="pz-bar" onClick={() => setOpen(!open)}>
+          <span className="pz-title">Presentation</span>
+          <a className="pz-link" href={base} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>
+            Open in Prezi
+          </a>
+          <button className="pz-arrow" aria-expanded={open} aria-label={open ? "Collapse presentation" : "Expand presentation"} title={open ? "Collapse" : "Expand"}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+        <div className="pz-body">
+          <iframe
+            src={`${base}embed`}
+            title="Presentation"
+            allow="autoplay; fullscreen"
+            allowFullScreen
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   return (
     <>
@@ -155,6 +196,7 @@ function App() {
         <TeamSection members={window.TEAM_MEMBERS} />
       </main>
       <Footer />
+      <PresentationPopup />
     </>
   );
 }
