@@ -11,6 +11,7 @@ img{display:block;max-width:100%}
 .thumb{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb:focus-visible{outline:3px solid #e7b04a;outline-offset:-3px}
+.video-drive{margin-top:24px;aspect-ratio:16/9}
 .video iframe{display:block;width:100%;height:100%;border:0}
 
 /* team card */
@@ -73,7 +74,6 @@ tr.beige td:not(.n){background:#f4e4c4}
   th{font-size:1em}
   .foot-in .line{display:none}
   .foot-in{justify-content:center}
-  .deco-row { display: none; }
 }
 
 /* hide decorative animals on phones and small tablets */
